@@ -6,13 +6,30 @@ $phone = $_POST['phone'];
 $subject = $_POST['subject'];
 $message = $_POST['message'];
 
+if(!$fullname || !$email || !$phone)
+    {
+        $error = 'Name, email, and phone are required fields.';
+        include('index.php');
+        exit;
+}
 
-echo '<h1>Contact Form Submission</h1>';
-echo '<strong>Full Name:</strong> ' . $fullname . '<br>';
-echo '<strong>Email:</strong> ' . $email . '<br>';
-echo '<strong>Phone:</strong> ' . $phone . '<br>';
-echo '<strong>Subject:</strong> ' . $subject . '<br>';
-echo '<strong>Message:</strong> ' . $message . '<br>';
+if($email && !filter_var($email, FILTER_VALIDATE_EMAIL))
+    {
+        $error = 'Please enter a valid email address.';
+        include('index.php');
+        exit;
+}
 
+
+$to = 'luabikoye@yahoo.com';
+$subject = 'Contact Form Submission';
+
+$message = "Full Name: $fullname\nEmail: $email\nPhone: $phone\nSubject: $subject\nMessage: $message";
+
+$from = "From: noreply@aledoyportfolio.top";
+
+mail($to, $subject, $message, $from);
+
+include('thankyou.php');
 
 ?>

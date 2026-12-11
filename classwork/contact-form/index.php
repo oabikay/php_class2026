@@ -104,24 +104,28 @@
         Have a question or need assistance? Send us a message.
     </p>
 
+    <?php if($error) { ?>
+        <p style="color: red; font-weight: bold;"><?php echo $error; ?></p>
+        <?php } ?>
+
     <form action="proc-contact.php" method="POST">
 
         <div class="form-group">
             <label for="fullname">Full Name</label>
             <input type="text" id="fullname" name="fullname"
-                   placeholder="Enter your full name">
+                   placeholder="Enter your full name" value="<?php echo $fullname; ?>">
         </div>
 
         <div class="form-group">
             <label for="email">Email Address</label>
-            <input type="email" id="email" name="email"
-                   placeholder="Enter your email address">
+            <input type="text" id="email" name="email"
+                   placeholder="Enter your email address" value="<?php echo $email; ?>">
         </div>
 
         <div class="form-group">
             <label for="phone">Phone Number</label>
             <input type="tel" id="phone" name="phone"
-                   placeholder="Enter your phone number">
+                   placeholder="Enter your phone number" value="<?php echo $phone; ?>">
         </div>
 
         <div class="form-group">
