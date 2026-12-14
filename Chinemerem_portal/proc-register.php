@@ -24,4 +24,30 @@ echo '<strong>Username:</strong>' . $username . '<br>';
 echo '<strong>Password:</strong>' . $password . '<br>';
 echo '<strong>Confirm password:</strong>' . $confirm_password . '<br>';
 
+if(!$fullname || !$email || !$phone)
+    {
+        $error = 'Name, email, and phone are required fields.';
+        include('register.php');
+        exit;
+}
+
+if($email && !filter_var($email, FILTER_VALIDATE_EMAIL))
+    {
+        $error = 'Please enter a valid email address.';
+        include('register.php');
+        exit;
+}
+
+$to = 'schinemerem173@gmail.com';
+
+$subject = 'Account registration details';
+
+$message = "First Name: $firstname\nLast Name: $lastname\nEmail: $email\nPhone: $phone\nState: $state\nGender: $gender\nDate Of Birth: $dob\nUsername: $username\nPassword: $password\nConfirm Password: $confirm_password";
+
+$from = "From: noreply@aledoyportfolio.top";
+
+mail($to, $subject, $message, $from);
+
+include('thankyoumsg.php');
+
 ?>

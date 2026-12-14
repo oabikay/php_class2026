@@ -114,32 +114,36 @@
 
     <h2>Create Account</h2>
 
+    <?php if($error) { ?>
+        <p style = "color: red; font-weight: bold;"><?php echo $error; ?></p>
+    <?php } ?>
+
     <form id="registrationForm" action="proc-register.php" method="POST">
 
         <div class="row">
             <div class="form-group">
                 <label for="firstname">First Name</label>
                 <input type="text" id="firstname" name="firstname"
-                       placeholder="Enter first name">
+                       placeholder="Enter first name" value = "<?php echo $firstname; ?>">
             </div>
 
             <div class="form-group">
                 <label for="lastname">Last Name</label>
                 <input type="text" id="lastname" name="lastname"
-                       placeholder="Enter last name">
+                       placeholder="Enter last name" value = "<?php echo $lastname; ?>">
             </div>
         </div>
 
         <div class="form-group">
             <label for="email">Email Address</label>
-            <input type="email" id="email" name="email"
-                   placeholder="Enter email address">
+            <input type="text" id="email" name="email"
+                   placeholder="Enter email address" value = "<?php echo $email; ?>">
         </div>
 
         <div class="form-group">
             <label for="phone">Phone Number</label>
             <input type="tel" id="phone" name="phone"
-                   placeholder="Enter phone number">
+                   placeholder="Enter phone number" value = "<?php echo $phone; ?>">
         </div>
 
         <div class="form-group">
@@ -210,7 +214,7 @@
         <div class="form-group">
             <label for="username">Username</label>
             <input type="text" id="username" name="username"
-                   placeholder="Choose a username">
+                   placeholder="Choose a username" value = "<?php echo $username; ?>">
         </div>
 
         <div class="row">
