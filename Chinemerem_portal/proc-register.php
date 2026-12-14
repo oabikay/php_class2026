@@ -12,19 +12,19 @@ $password = $_POST['password'];
 $confirm_password = $_POST['confirm_password'];
 
 
-echo '<h1>Registration Page Information</h1>';
-echo '<strong>Firstname:</strong>' . $firstname . '<br>';
-echo '<strong>Lastname:</strong>' . $lastname . '<br>';
-echo '<strong>Email:</strong>' . $email . '<br>';
-echo '<strong>Phone:</strong>' . $phone . '<br>';
-echo '<strong>State:</strong>' . $state . '<br>';
-echo '<strong>Gender:</strong>' . $gender . '<br>';
-echo '<strong>Date of Birth:</strong>' . $dob . '<br>';
-echo '<strong>Username:</strong>' . $username . '<br>';
-echo '<strong>Password:</strong>' . $password . '<br>';
-echo '<strong>Confirm password:</strong>' . $confirm_password . '<br>';
+// echo '<h1>Registration Page Information</h1>';
+// echo '<strong>Firstname:</strong>' . $firstname . '<br>';
+// echo '<strong>Lastname:</strong>' . $lastname . '<br>';
+// echo '<strong>Email:</strong>' . $email . '<br>';
+// echo '<strong>Phone:</strong>' . $phone . '<br>';
+// echo '<strong>State:</strong>' . $state . '<br>';
+// echo '<strong>Gender:</strong>' . $gender . '<br>';
+// echo '<strong>Date of Birth:</strong>' . $dob . '<br>';
+// echo '<strong>Username:</strong>' . $username . '<br>';
+// echo '<strong>Password:</strong>' . $password . '<br>';
+// echo '<strong>Confirm password:</strong>' . $confirm_password . '<br>';
 
-if(!$fullname || !$email || !$phone)
+if(!$firstname || !$lastname || !$email || !$phone)
     {
         $error = 'Name, email, and phone are required fields.';
         include('register.php');
