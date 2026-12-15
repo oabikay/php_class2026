@@ -21,15 +21,39 @@ if($email && !filter_var($email, FILTER_VALIDATE_EMAIL))
 }
 
 
-$to = 'luabikoye@yahoo.com';
-$subject = 'Contact Form Submission';
+$conn = mysqli_connect('localhost', 'classwork','Aledoy101!', 'classwork');
 
-$message = "Full Name: $fullname\nEmail: $email\nPhone: $phone\nSubject: $subject\nMessage: $message";
+if(!$conn)
+    {
+        echo 'Cannot connect to DB';
+        exit;
+        
+    }
 
-$from = "From: noreply@aledoyportfolio.top";
+    $query = "insert into contact set fullname='$fullname', email='$email', phone='$phone', subject='$subject', message='$message'";
+    $result = mysqli_query($conn, $query);
 
-mail($to, $subject, $message, $from);
+    if($result)
+        {
+
+        $to = 'luabikoye@yahoo.com';
+        $subject = 'Contact Form Submission';
+
+        $message = "Full Name: $fullname\nEmail: $email\nPhone: $phone\nSubject: $subject\nMessage: $message";
+
+        $from = "From: noreply@aledoyportfolio.top";
+
+        mail($to, $subject, $message, $from);
 
 include('thankyou.php');
+
+        }
+        else
+            {
+                echo 'Something went wrong';
+                exit;
+            }
+
+
 
 ?>
