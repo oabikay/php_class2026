@@ -38,16 +38,37 @@ if($email && !filter_var($email, FILTER_VALIDATE_EMAIL))
         exit;
 }
 
-$to = 'schinemerem173@gmail.com';
+$conn = mysqli_connect('localhost', 'chinemerem', 'Ogbonna&Chinemerem', 'chinemerem');
 
-$subject = 'Account registration details';
+if(!$conn)
+    {
+        echo 'Cannot connect to database';
+        exit;
+    }
 
-$message = "First Name: $firstname\nLast Name: $lastname\nEmail: $email\nPhone: $phone\nState: $state\nGender: $gender\nDate Of Birth: $dob\nUsername: $username\nPassword: $password\nConfirm Password: $confirm_password";
+$query = "insert into chinemerem set firstname='$firstname', lastname='$lastname', email = '$email', phone = '$phone', state = '$state', gender = '$gender', dob = '$dob', username = '$username', password = '$password'";
 
-$from = "From: noreply@aledoyportfolio.top";
+$result = mysqli_query($conn, $query);
 
-mail($to, $subject, $message, $from);
+if($result)
+    {
+        $to = 'schinemerem173@gmail.com';
 
-include('thankyoumsg.php');
+        $subject = 'Account registration details';
+
+        $message = "First Name: $firstname\nLast Name: $lastname\nEmail: $email\nPhone: $phone\nState: $state\nGender: $gender\nDate Of Birth: $dob\nUsername: $username\nPassword: $password\nConfirm Password: $confirm_password";
+
+        $from = "From: noreply@aledoyportfolio.top";
+
+        mail($to, $subject, $message, $from);
+
+        include('thankyoumsg.php');
+    }
+
+    else
+        {
+            echo 'Something went wrong';
+            exit;
+        }
 
 ?>

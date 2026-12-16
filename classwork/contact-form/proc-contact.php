@@ -31,6 +31,7 @@ if(!$conn)
     }
 
     $query = "insert into contact set fullname='$fullname', email='$email', phone='$phone', subject='$subject', message='$message'";
+    
     $result = mysqli_query($conn, $query);
 
     if($result)
@@ -45,7 +46,7 @@ if(!$conn)
 
         mail($to, $subject, $message, $from);
 
-include('thankyou.php');
+        include('thankyou.php');
 
         }
         else
