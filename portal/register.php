@@ -114,7 +114,7 @@
 
     <h2>Create Account</h2>
 
-    <form id="registrationForm">
+    <form id="registrationForm" action='proc-registration_form.php' method='post' >
 
         <div class="row">
             <div class="form-group">
