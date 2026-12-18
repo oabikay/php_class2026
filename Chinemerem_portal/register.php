@@ -27,6 +27,14 @@
             box-shadow: 0 3px 15px rgba(0,0,0,0.08);
         }
 
+        .error {
+            color: red;
+            background: #e9e3e3; 
+            font-weight: bold;
+            border-radius: 5px;
+            padding: 20px;
+        } 
+
         h2 {
             text-align: center;
             margin-bottom: 25px;
@@ -115,7 +123,7 @@
     <h2>Create Account</h2>
 
     <?php if($error) { ?>
-        <p style = "color: red; font-weight: bold;"><?php echo $error; ?></p>
+        <p class="error"><?php echo $error; ?></p>
     <?php } ?>
 
     <form id="registrationForm" action="proc-register.php" method="POST">
@@ -208,7 +216,7 @@
 
         <div class="form-group">
             <label for="dob">Date of Birth</label>
-            <input type="date" id="dob" name="dob">
+            <input type="date" id="dob" name="dob" value = "<?php echo $dob; ?>">
         </div>
 
         <div class="form-group">
